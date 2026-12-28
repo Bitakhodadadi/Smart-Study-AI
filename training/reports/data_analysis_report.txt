@@ -1,0 +1,26 @@
+گزارش تحلیل داده – Smart Study AI
+
+دیتاست: Student Performance Factors
+منبع اصلی: Kaggle – lainguyn123/student-performance-factors
+فایل مورد استفاده: StudentPerformanceFactors.csv
+
+ابعاد داده: 6607 ردیف و 20 ستون
+ستون هدف: Exam_Score
+میانگین نمره: 67.24
+انحراف معیار نمره: 3.89
+کمترین نمره: 55
+بیشترین نمره: 101
+تعداد ردیف‌های تکراری: 0
+مجموع مقادیر خالی: 235
+
+مقادیر خالی به تفکیک ستون:
+Teacher_Quality             78
+Parental_Education_Level    90
+Distance_from_Home          67
+
+نکات:
+1. مقادیر خالی در Teacher_Quality، Parental_Education_Level و Distance_from_Home قرار دارند.
+2. در مجموع 235 مقدار خالی وجود دارد.
+3. ردیف تکراری مشاهده نشد.
+4. در مدل‌سازی، جایگزینی مقادیر خالی باید فقط با داده آموزشی fit شود؛ بنابراین از Pipeline استفاده می‌شود.
+5. این دیتاست آموزشی/ساختگی است و نتایج آن لزوماً نماینده جمعیت واقعی دانش‌آموزان نیست.

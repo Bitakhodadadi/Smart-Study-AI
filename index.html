@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1533d8">
+<title>Smart Study AI | برنامه‌ریز هوشمند درس</title>
+<meta name="description" content="بگو کدام روزها درس می‌خوانی تا برنامه هفتگی‌ات ساعت به ساعت چیده شود.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<div class="hero" id="home">
+  <canvas id="track" aria-hidden="true"></canvas>
+  <header class="wrap top"><a class="brand" href="#home"><img src="favicon.svg" alt="" width="46" height="46"><span><b dir="ltr">Smart Study AI</b><small>پروژه آرتین قره داغی</small></span></a>
+    <nav aria-label="بخش‌های صفحه"><a href="#planner">برنامه هفتگی</a><a href="#predict">پیش‌بینی نمره</a><a href="#model">درباره مدل</a></nav></header>
+  <div class="wrap hero-copy">
+    <h1>کدام روزها درس می‌خوانی؟</h1>
+    <p>روزها را روشن کن یا با یک جمله بگو. بقیه‌اش با من: کدام درس، چه روزی، چه ساعتی.</p>
+    <div class="days" id="hero-days" role="group" aria-label="روزهای مطالعه"></div>
+    <form class="say" id="say"><label class="sr" for="say-text">جمله‌ی خودت</label><input id="say-text" type="text" autocomplete="off" maxlength="200" placeholder="یکشنبه و سه‌شنبه ساعت ۵ دو ساعت"><button type="submit">بچین</button></form>
+    <p class="heard" id="heard" role="status"></p>
+  </div>
+  <p class="gas" aria-hidden="true">پیست را نگه دار تا ماشین گاز بدهد</p>
+</div>
+
+<main>
+<section id="planner"><div class="wrap">
+  <h2>برنامه هفتگی من</h2>
+  <div class="setup">
+    <div class="box"><div class="box-head"><h3>چه ساعتی و چقدر؟</h3><button type="button" class="text" id="same" hidden>همه مثل اولی</button></div>
+      <div class="days small" id="days" role="group" aria-label="روزهای مطالعه"></div>
+      <div id="dayrows"></div>
+      <div class="opts"><div><span id="l-session">طول هر جلسه</span><div class="seg" id="session" role="radiogroup" aria-labelledby="l-session"></div></div><div><span id="l-rest">استراحت بین جلسه‌ها</span><div class="seg" id="rest" role="radiogroup" aria-labelledby="l-rest"></div></div></div>
+    </div>
+    <div class="box"><div class="box-head"><h3>چه درس‌هایی؟</h3><label class="goal">نمره هدف <span class="num"><button type="button" id="goal-up" aria-label="نمره هدف بیشتر">+</button><output id="goal"></output><button type="button" id="goal-down" aria-label="نمره هدف کمتر">−</button></span></label></div>
+      <p class="sample" id="sample">این درس‌ها نمونه‌اند. <button type="button" class="text" id="clear">پاک کن و درس‌های خودم را بنویسم</button></p>
+      <div id="subjects"></div>
+      <div class="chips" id="chips" role="group" aria-label="افزودن درس"></div>
+    </div>
+  </div>
+  <div id="notes" class="notes" role="status"></div>
+  <div class="board" id="board">
+    <div class="board-head"><div><h3 id="board-title"></h3><p id="board-sub"></p></div><div class="actions"><button type="button" id="copy">کپی متن برنامه</button><button type="button" id="ics">افزودن به تقویم گوشی</button><button type="button" id="again">شروع هفته تازه</button></div></div>
+    <div class="lap" id="lap" aria-hidden="true"></div>
+    <div class="cols" id="cols"></div>
+  </div>
+  <div class="link" id="link"></div>
+</div></section>
+
+<section id="predict"><div class="wrap">
+  <h2>نمره‌ام چند می‌شود؟</h2>
+  <p class="lead">اهرم‌ها را جابه‌جا کن. مدل یادگیری ماشین همان لحظه نمره امتحان را از ۱۰۰ تخمین می‌زند.</p>
+  <div class="cockpit">
+    <div class="dial"><svg id="gauge" viewBox="0 0 400 300" aria-hidden="true"></svg><div class="read"><strong id="score"></strong><span id="score-sub"></span></div>
+      <div class="boost"><h3>با کدام تغییر جلوتر می‌افتی؟</h3><div id="scenarios"></div></div></div>
+    <form id="predict-form" class="levers"><div id="ranges"></div><div id="selects" class="selects"></div><button type="button" class="text" id="reset">برگشت به مقدارهای اولیه</button></form>
+  </div>
+  <p class="fine">این تخمین از روی یک دیتاست آموزشی و ساختگی به دست آمده و نتیجه‌ی امتحان واقعی را تضمین نمی‌کند. جنسیت و وضعیت خانوادگی پرسیده نمی‌شود و برای همه ثابت است.</p>
+</div></section>
+
+<section id="model"><div class="wrap">
+  <h2>پشت صحنه‌ی مدل</h2>
+  <div class="about">
+    <div><h3>دو مدل با هم مسابقه دادند</h3><p>هر دو با ۸۰٪ از ۶٬۶۰۷ ردیف آموزش دیدند و با ۲۰٪ باقی‌مانده امتحان شدند. مدلی که کمتر اشتباه کند، برنده است.</p>
+      <div class="race" id="race"><div class="lane win" style="--e:.4524"><span>رگرسیون خطی</span><div><i></i></div><b>۰٫۴۵ نمره خطا</b></div><div class="lane" style="--e:1.0538"><span>جنگل تصادفی</span><div><i></i></div><b>۱٫۰۵ نمره خطا</b></div></div>
+      <div class="scroll"><table><thead><tr><th>معیار</th><th>رگرسیون خطی</th><th>جنگل تصادفی</th></tr></thead><tbody><tr><th>میانگین خطا (MAE)</th><td>۰٫۴۵</td><td>۱٫۰۵</td></tr><tr><th>RMSE</th><td>۱٫۸۰</td><td>۲٫۱۲</td></tr><tr><th>R²</th><td>۰٫۷۷</td><td>۰٫۶۸</td></tr></tbody></table></div></div>
+    <div><h3>هر بخش چطور کار می‌کند؟</h3><dl><dt>پیش‌بینی نمره</dt><dd>مدل آموزش‌دیده‌ی آرتین است. ۱۹ ویژگی را استاندارد می‌کند، در ضریب‌هایشان ضرب می‌کند و جمع می‌زند.</dd><dt>برنامه هفتگی</dt><dd>یک الگوریتم قاعده‌محور است، نه مدل یادگیری ماشین. به درسی که از هدف دورتر، سخت‌تر یا نزدیک امتحان است جلسه‌ی بیشتری می‌دهد و درس‌ها را بین روزهایت پخش می‌کند.</dd><dt>اطلاعات تو</dt><dd>فقط در همین مرورگر ذخیره می‌شود و جایی فرستاده نمی‌شود.</dd></dl>
+      <div class="docs"><a href="docs/project-proposal.docx">طرح پروژه</a><a href="training/reports/model_evaluation_report.txt">گزارش ارزیابی</a><a href="training/reports/data_analysis_report.txt">گزارش داده</a></div></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><div><strong>پروژه آرتین قره داغی</strong><p>استاد: بیتا خدادادی، مدرس هوش مصنوعی و برنامه نویسی</p><a href="tel:09391830463" dir="ltr">09391830463</a></div><b dir="ltr">Smart Study AI</b></div></footer>
+
+<dialog id="timer" aria-labelledby="t-name"><div class="lights" id="lights" aria-hidden="true"><i></i><i></i><i></i></div><p id="t-task"></p><h3 id="t-name"></h3><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88"/><circle id="t-ring" cx="100" cy="100" r="88" pathLength="100"/></svg><strong id="t-time" role="timer"></strong></div><div class="t-act"><button type="button" class="go" id="t-go">شروع</button><button type="button" id="t-done">تمام شد</button><button type="button" id="t-close">بستن</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/model.js"></script><script src="planner.js?v=5"></script><script src="app.js?v=5"></script>
+</body></html>
